@@ -3,31 +3,37 @@ import {
   SOLANA_ERROR__INSTRUCTION_ERROR__CUSTOM,
 } from "@solana/kit";
 import {
-  getVaultErrorMessage,
-  VAULT_ERROR__VAULT_ALREADY_EXISTS,
-  VAULT_ERROR__INVALID_AMOUNT,
-  type VaultError,
-} from "../generated/vault";
+  getRussianRouletteErrorMessage,
+  RUSSIAN_ROULETTE_ERROR__INVALID_AMOUNT,
+  RUSSIAN_ROULETTE_ERROR__UNAUTHORIZED,
+  RUSSIAN_ROULETTE_ERROR__INVALID_HOUSE_WALLET,
+  RUSSIAN_ROULETTE_ERROR__INSUFFICIENT_FUNDS,
+  RUSSIAN_ROULETTE_ERROR__SLOT_HASHES_UNAVAILABLE,
+  type RussianRouletteError,
+} from "../generated/russian_roulette";
 
-const VAULT_ERROR_CODES: Record<number, VaultError> = {
-  [VAULT_ERROR__VAULT_ALREADY_EXISTS]: VAULT_ERROR__VAULT_ALREADY_EXISTS,
-  [VAULT_ERROR__INVALID_AMOUNT]: VAULT_ERROR__INVALID_AMOUNT,
-};
+const ROULETTE_ERROR_CODES: ReadonlySet<number> = new Set([
+  RUSSIAN_ROULETTE_ERROR__INVALID_AMOUNT,
+  RUSSIAN_ROULETTE_ERROR__UNAUTHORIZED,
+  RUSSIAN_ROULETTE_ERROR__INVALID_HOUSE_WALLET,
+  RUSSIAN_ROULETTE_ERROR__INSUFFICIENT_FUNDS,
+  RUSSIAN_ROULETTE_ERROR__SLOT_HASHES_UNAVAILABLE,
+]);
 
 export function parseTransactionError(err: unknown): string {
-  // Wallet rejection (comes from wallet-standard, not a SolanaError)
+  // Wallet rejection
   if (err instanceof Error && err.message.includes("User rejected")) {
     return "Transaction was rejected by the wallet.";
   }
 
-  // Anchor custom program errors — use the Codama-generated error messages
+  // Anchor custom program errors — use the Codama-generated roulette messages
   if (
     isSolanaError(err, SOLANA_ERROR__INSTRUCTION_ERROR__CUSTOM) &&
     typeof err.context?.code === "number"
   ) {
-    const vaultError = VAULT_ERROR_CODES[err.context.code];
-    if (vaultError !== undefined) {
-      return getVaultErrorMessage(vaultError);
+    const code = err.context.code;
+    if (ROULETTE_ERROR_CODES.has(code)) {
+      return getRussianRouletteErrorMessage(code as RussianRouletteError);
     }
   }
 

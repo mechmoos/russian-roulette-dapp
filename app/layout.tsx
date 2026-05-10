@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Solana dApp Starter",
-  description: "A minimal Next.js starter powered by @solana/kit",
+  title: "Russian Roulette | Solana",
+  description: "On-chain Russian Roulette. 5/6 you survive. 1/6 you don't.",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",

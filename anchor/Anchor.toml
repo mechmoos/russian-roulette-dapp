@@ -5,7 +5,7 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-vault = "46fPQ3Hv9WAX3cJzxH6eSjtTWRxAdfkkVVenNbv9Kgq1"
+russian_roulette = "GUnMNigyL2DNjHdooBjkGrPqLTgd1B88ytsEP64Hr2B1"
 
 [registry]
 url = "https://api.apr.dev"

@@ -27,30 +27,36 @@
   --secondary-foreground: #171717;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --roulette-red: #dc2626;
+  --roulette-red-glow: rgba(220, 38, 38, 0.4);
+  --roulette-gold: #d97706;
 }
 
 .dark {
-  --background: #0a0a0a;
+  --background: #080808;
   --foreground: #fafafa;
   --primary: #fafafa;
   --primary-foreground: #171717;
   --muted: #a3a3a3;
   --muted-foreground: #737373;
-  --card: #171717;
+  --card: #111111;
   --card-foreground: #fafafa;
-  --popover: #171717;
+  --popover: #111111;
   --popover-foreground: #fafafa;
   --border: #262626;
   --border-low: rgba(38, 38, 38, 0.5);
-  --input: #262626;
-  --accent: #262626;
+  --input: #1a1a1a;
+  --accent: #1a1a1a;
   --accent-foreground: #fafafa;
-  --cream: #262626;
+  --cream: #1a1a1a;
   --destructive: #ef4444;
   --destructive-foreground: #ef4444;
   --ring: #525252;
-  --secondary: #262626;
+  --secondary: #1a1a1a;
   --secondary-foreground: #fafafa;
+  --roulette-red: #dc2626;
+  --roulette-red-glow: rgba(220, 38, 38, 0.4);
+  --roulette-gold: #d97706;
 }
 
 @theme inline {
@@ -75,11 +81,52 @@
   --color-ring: var(--ring);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-roulette-red: var(--roulette-red);
+  --color-roulette-gold: var(--roulette-gold);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+}
+
+@keyframes spin-cylinder {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flash-red {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-4px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(4px);
+  }
 }
 
 @layer base {
